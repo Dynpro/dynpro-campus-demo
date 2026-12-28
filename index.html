@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DynPro Campus · Unified School Platform</title>
+  <meta name="description" content="Frontend proof of concept: unified school education, learning and management platform (LKG – Class XII).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234F46E5'/%3E%3Cpath d='M20 10 12 6 4 10l8 4 8-4Z M7 11.5v3.5c2.5 2 7.5 2 10 0v-3.5' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/erp.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Libraries (bundled locally so the POC runs offline) -->
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/qrcode.js"></script>
+
+  <!-- Core -->
+  <script src="js/data.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/content-plus.js"></script>
+  <script src="js/content-placement.js"></script>
+  <script src="js/content-support.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/sis/seed.js"></script>
+  <script src="js/sis/core.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Feature modules -->
+  <script src="js/modules/dashboards.js"></script>
+  <script src="js/modules/academic.js"></script>
+  <script src="js/modules/learning.js"></script>
+  <script src="js/modules/textbook.js"></script>
+  <script src="js/modules/threed.js"></script>
+  <script src="js/modules/labs.js"></script>
+  <script src="js/modules/classroom.js"></script>
+  <script src="js/modules/lesson-builder.js"></script>
+  <script src="js/modules/analytics.js"></script>
+  <script src="js/modules/communication.js"></script>
+  <script src="js/modules/admin.js"></script>
+  <script src="js/modules/engagement.js"></script>
+  <script src="js/modules/tutor.js"></script>
+  <script src="js/modules/school-plus.js"></script>
+  <script src="js/modules/live-chat.js"></script>
+  <script src="js/modules/whiteboard.js"></script>
+  <script src="js/modules/support.js"></script>
+  <script src="js/modules/compliance.js"></script>
+
+  <!-- Student Information System -->
+  <script src="js/sis/pages-org.js"></script>
+  <script src="js/sis/reports.js"></script>
+  <script src="js/sis/pages-reports.js"></script>
+  <script src="js/sis/pages-students.js"></script>
+  <script src="js/sis/pages-admissions.js"></script>
+  <script src="js/sis/pages-transfers.js"></script>
+  <script src="js/sis/pages-support.js"></script>
+  <script src="js/sis/pages-desk.js"></script>
+  <script src="js/sis/pages-higher.js"></script>
+
+  <!-- ERP operations: finance, HR & payroll, transport, hostel, inventory, library -->
+  <script src="js/erp/seed.js"></script>
+  <script src="js/erp/seed2.js"></script>
+  <script src="js/erp/core.js"></script>
+  <script src="js/erp/finance.js"></script>
+  <script src="js/erp/hr.js"></script>
+  <script src="js/erp/operations.js"></script>
+  <script src="js/erp/connect.js"></script>
+  <script src="js/erp/academics-ops.js"></script>
+  <script src="js/erp/services.js"></script>
+  <script src="js/erp/group.js"></script>
+  <script src="js/sis/principal.js"></script>
+  <script src="js/sis/pages-principal.js"></script>
+
+  <!-- Head office: the Group Admin's approvals, circulars, planning and oversight -->
+  <script src="js/group/core.js"></script>
+  <script src="js/group/pages.js"></script>
+  <script src="js/group/modules.js"></script>
+  <script src="js/group/pages-modules.js"></script>
+  <script src="js/group/insight.js"></script>
+  <script src="js/group/pages-insight.js"></script>
+  <script src="js/group/workflow.js"></script>
+  <script src="js/group/pages-workflow.js"></script>
+  <script src="js/group/screens.js"></script>
+  <script src="js/group/pages-screens.js"></script>
+  <script src="js/group/attendance.js"></script>
+  <script src="js/group/pages-attendance.js"></script>
+</body>
+</html>

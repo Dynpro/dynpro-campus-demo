@@ -1,0 +1,131 @@
+/* =========================================================================
+   ERP operations: transport map, hostel rooms, roll call
+   ========================================================================= */
+.erp-map { width: 100%; height: auto; display: block; border-radius: 10px; }
+.erp-map-lbl { font: 600 11px var(--font); fill: #334155; paint-order: stroke; stroke: #F1F5F9; stroke-width: 3px; }
+.erp-bus { cursor: pointer; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, .3)); }
+
+.erp-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.erp-room { border: 1px solid var(--border); background: var(--primary-50); border-radius: 10px; padding: 9px 10px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; font: inherit; color: var(--text); transition: border-color .15s, transform .15s; }
+.erp-room:hover { border-color: var(--primary); transform: translateY(-1px); }
+.erp-room b { font-size: 14px; }
+.erp-room span { font-size: 12px; color: var(--text-2); }
+.erp-room.empty { background: var(--good-50); }
+.erp-room.full { background: var(--surface-2); }
+.erp-beds { display: flex; gap: 3px; margin-top: 4px; }
+.erp-beds i { width: 14px; height: 6px; border-radius: 3px; background: var(--border-strong); }
+.erp-beds i.on { background: var(--primary); }
+.erp-key { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--border); background: var(--good-50); display: inline-block; }
+.erp-key.part { background: var(--primary-50); }
+.erp-key.full { background: var(--surface-2); }
+
+.erp-roll { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.erp-roll-i { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; background: var(--surface); }
+.erp-roll-i.P { border-color: #C8EED6; background: var(--good-50); }
+.erp-roll-i.A { border-color: #F8CACA; background: var(--bad-50); }
+.erp-roll-i.pass { background: var(--warn-50); }
+.erp-roll-i .seg button { padding: 4px 10px; }
+
+/* Kanban boards (admissions CRM, recruitment) */
+.erp-board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+.erp-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; }
+.erp-col-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.erp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; cursor: pointer; text-align: left; font-family: inherit; color: var(--text); transition: border-color .15s; }
+.erp-card:hover { border-color: var(--primary); }
+.erp-card span { font-size: 12px; color: var(--text-2); }
+
+/* Exam seating */
+.erp-seats { display: grid; gap: 4px; grid-auto-rows: 34px; align-content: start; }
+.erp-seat { height: 34px; border-radius: 5px; font-size: 10.5px; line-height: 1.15; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 600; overflow: hidden; }
+.erp-seat b { font-size: 11px; }
+.erp-seat.a { background: var(--primary-50); color: var(--primary); border: 1px solid #C7D2FE; }
+.erp-seat.b { background: var(--amber-50); color: #B45309; border: 1px solid #FDE68A; }
+.erp-seat.empty { padding: 0; background: var(--surface-2); border: 1px dashed var(--border); }
+button.erp-seat { width: 100%; padding: 0; font-family: inherit; cursor: pointer; }
+button.erp-seat:hover, button.erp-seat.over { box-shadow: 0 0 0 2px var(--primary); }
+.erp-seat.clash { border-color: #DC2626; box-shadow: inset 0 0 0 1px #DC2626; }
+.erp-seat.sel, button.erp-seat.sel:hover { background: var(--primary); color: #fff; box-shadow: 0 0 0 2px var(--primary); }
+.erp-seat-help { position: sticky; top: 72px; z-index: 5; background: var(--surface); border: 1px solid var(--border); }
+
+/* Month calendar */
+.erp-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.erp-cal-h { font-size: 12px; font-weight: 600; color: var(--text-2); text-align: center; padding: 4px 0; }
+.erp-cal-d { min-height: 92px; border: 1px solid var(--border); border-radius: 8px; padding: 5px; display: flex; flex-direction: column; gap: 3px; background: var(--surface); overflow: hidden; }
+.erp-cal-d b { font-size: 12px; }
+.erp-cal-d.off { background: transparent; border-color: transparent; }
+.erp-cal-d.hol { background: var(--surface-2); }
+.erp-cal-d.today { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.erp-ev { font-size: 11px; line-height: 1.25; border-radius: 4px; padding: 2px 5px; background: var(--surface-2); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid var(--border-strong); }
+.erp-ev.hol { background: var(--bad-50); border-left-color: var(--bad); }
+.erp-ev.info { background: var(--blue-50); border-left-color: var(--primary); }
+.erp-ev.violet { background: var(--violet-50); border-left-color: #8B5CF6; }
+.erp-ev.good { background: var(--good-50); border-left-color: var(--good); }
+.erp-ev.teal { background: var(--teal-50); border-left-color: #14B8A6; }
+.erp-ev.warn { background: var(--warn-50); border-left-color: var(--warn); }
+.erp-ev.bad { background: var(--bad-50); border-left-color: var(--bad); }
+
+/* Point of sale */
+.erp-pos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.erp-prod { position: relative; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 12px; text-align: left; display: flex; flex-direction: column; gap: 4px; cursor: pointer; font: inherit; color: var(--text); min-height: 76px; transition: border-color .15s, transform .15s; }
+.erp-prod:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-1px); }
+.erp-prod:disabled { opacity: .45; cursor: not-allowed; }
+.erp-prod b { font-size: 13px; }
+.erp-prod span { font-size: 12px; color: var(--text-2); }
+.erp-prod i { position: absolute; top: 6px; right: 6px; background: var(--primary); color: #fff; font-style: normal; font-size: 11px; font-weight: 700; border-radius: 999px; min-width: 20px; height: 20px; display: grid; place-items: center; }
+@media (max-width: 720px) { .erp-cal-d { min-height: 60px; } .erp-ev { font-size: 9.5px; } }
+/* Reports */
+.rp-bar { margin-top: 16px; }
+.rp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -2px 0 14px; }
+.rp-chips .chip { display: inline-flex; align-items: center; gap: 4px; }
+.rp-sec { margin-top: 24px; }
+.rp-sec .card-head p { margin: 2px 0 0; }
+.rp-sec .card-head > :first-child { flex: 1; }
+.rp-sec .tbl th, .rp-sec .tbl td { padding-left: 10px; padding-right: 10px; }
+.rp-sec .tbl th { vertical-align: bottom; white-space: normal; }
+.rp-sec .tbl th:first-child, .rp-sec .tbl td:first-child { white-space: nowrap; }
+@media (max-width: 700px) { .rp-sec .tbl th { white-space: nowrap; } }
+.rp-sec .tbl th.num { text-align: right; }
+.rp-sec tfoot td { border-top: 2px solid var(--border); background: var(--surface-2, #F8FAFC); }
+.rp-find { list-style: none; margin: 0; padding: 0; }
+.rp-f { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 13.5px; }
+.rp-f + .rp-f { border-top: 1px solid var(--border); }
+.rp-f span { flex: 1; }
+.rp-f svg { flex: none; color: var(--primary); }
+.rp-f.bad svg { color: var(--bad); }
+.rp-f.warn svg { color: var(--warn); }
+.rp-f.good svg { color: var(--good); }
+.rp-sec td.rp-good { background: var(--good-50); }
+.rp-sec td.rp-warn { background: var(--warn-50); }
+
+/* Group Admin: School ERP modules */
+.gm-bar { padding: 18px 28px 0; max-width: 1440px; margin: 0 auto; }
+.gm-bar .tabs { margin: 8px 0 0; }
+.gm-bar + .page { padding-top: 20px; }
+.gm-title { display: flex; align-items: center; gap: 10px; }
+.gm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gm-tile { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px; background: var(--surface, #fff); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; color: var(--text); font: inherit; }
+.gm-tile:hover, .gm-tile:focus-visible { border-color: var(--primary); }
+.gm-tile b { display: block; font-size: 13.5px; line-height: 1.3; }
+.gm-tile small { color: var(--text-2); }
+.tbl tfoot th { padding: 12px 16px; text-align: left; border-top: 2px solid var(--border); }
+.tbl tfoot th.num { text-align: right; }
+@media (min-width: 1101px) { .gm-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .gm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .gm-grid { grid-template-columns: minmax(0, 1fr); } .gm-bar { padding: 14px 16px 0; } }
+
+/* Head office: choose schools and campuses */
+.hq-schools { border: 1px solid var(--border); border-radius: 12px; }
+.hq-school { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 12px; align-items: center; padding: 12px 14px; }
+.hq-school + .hq-school { border-top: 1px solid var(--border); }
+.field .hq-name { display: flex; align-items: center; gap: 10px; margin: 0; cursor: pointer; }
+.hq-name small { display: block; font-weight: 400; }
+@media (max-width: 600px) { .hq-school { grid-template-columns: minmax(0, 1fr); } }
+
+/* Group Admin: messages and inspections */
+.wa-msg { background: var(--good-50); border: 1px solid var(--border); border-radius: 4px 14px 14px 14px; padding: 12px 14px; margin-bottom: 14px; max-width: 420px; }
+.wa-msg p { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.wa-msg small { color: var(--text-2); }
+.in-set { border: 1px solid var(--border); border-radius: 12px; padding: 8px 16px; margin: 12px 0 0; }
+.in-set legend { font-weight: 700; padding: 0 6px; }
+.in-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; flex-wrap: wrap; }
+.in-row + .in-row { border-top: 1px solid var(--border); }
