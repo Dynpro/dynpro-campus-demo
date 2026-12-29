@@ -17,7 +17,7 @@
     // phase 2
     'leads', 'visitors', 'earlyPickups', 'lateComers', 'postal', 'healthVisits', 'healthRecords', 'holidays', 'events', 'bookings', 'openings', 'applicants', 'onboarding', 'appraisals', 'training', 'exits',
     'products', 'wallets', 'sales', 'alumni', 'campaigns', 'settings', 'refunds', 'examMarks', 'ttDrafts', 'invigilation', 'booksAdded', 'staffTransfers', 'pickupAuth'];
-  let booksMerged = false, staffMerged = false;
+  let booksMerged = false, staffMerged = false, vouchersChecked = false;
   function db() {
     const s = S();
     if (!s.erp || s.erp.v !== VERSION) {
@@ -31,6 +31,8 @@
     }
     // A browser that saved its data before new staff were added gets their records
     if (!staffMerged) { staffMerged = true; X.staff.forEach(p => { ['staffAttendance', 'leaveBalance', 'appraisals'].forEach(k => { if (!s.erp[k][p.id] && X[k][p.id]) s.erp[k][p.id] = clone(X[k][p.id]); }); }); const had = new Set(s.erp.training.map(t => t.staffId)); if (X.staff.length > 57 && !had.has(X.staff[57].id)) s.erp.training.push(...clone(X.training.filter(t => X.staff.indexOf(X.staffById[t.staffId]) >= 57))); }
+    // A browser that saved older sample vouchers gets the current ones. Posted vouchers have `auto` set and are kept; one whose number is now taken gets the next free number.
+    if (!vouchersChecked) { vouchersChecked = true; const sample = v => v.auto === undefined; if (JSON.stringify(s.erp.vouchers.filter(sample)) !== JSON.stringify(X.vouchers)) { const posted = s.erp.vouchers.filter(v => !sample(v)), no = v => +v.id.split('-')[1]; let last = Math.max(X.vouchers.length, ...posted.map(no)); posted.forEach(v => { if (no(v) <= X.vouchers.length) v.id = v.id.slice(0, 3) + String(++last).padStart(4, '0'); }); s.erp.vouchers = clone(X.vouchers).concat(posted); State.save(); } }
     // Books imported in Settings join the catalogue
     if (!booksMerged) { booksMerged = true; (s.erp.booksAdded || []).forEach(b => { if (!X.bookById[b.id]) { X.books.push(b); X.bookById[b.id] = b; } }); }
     return s.erp;
@@ -89,7 +91,8 @@
   const natural = (code, b) => { const a = accById[code]; const x = b[code]; return ['Asset', 'Expense'].includes(a.type) ? x.dr - x.cr : x.cr - x.dr; };
   function addVoucher(type, dr, cr, amount, narration, date) {
     const pre = { Receipt: 'RV', Payment: 'PV', Journal: 'JV', Contra: 'CV' }[type];
-    const v = { id: pre + '-' + String(db().vouchers.length + 1).padStart(4, '0'), date: date || X.TODAY, type, dr, cr, amount: Math.round(amount), narration, auto: true };
+    const last = db().vouchers.reduce((n, v) => Math.max(n, +v.id.split('-')[1] || 0), 0);
+    const v = { id: pre + '-' + String(last + 1).padStart(4, '0'), date: date || X.TODAY, type, dr, cr, amount: Math.round(amount), narration, auto: true };
     db().vouchers.push(v); return v;
   }
 

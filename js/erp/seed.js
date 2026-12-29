@@ -257,9 +257,8 @@
     ['5006', 'Purchases: stationery & consumables', 'Expense'], ['5007', 'Mess provisions', 'Expense'], ['5008', 'Events & activities', 'Expense'], ['5009', 'Administrative expenses', 'Expense'], ['5010', 'Software & subscriptions', 'Expense']
   ].map(([code, name, type]) => ({ code, name, type }));
   const FY_MONTHS = ['2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'];
-  const vouchers = [];
-  let vn = 1;
-  const V = (date, type, dr, cr, amount, narration) => vouchers.push({ id: ({ Receipt: 'RV', Payment: 'PV', Journal: 'JV', Contra: 'CV' }[type]) + '-' + pad(vn++, 4), date, type, dr, cr, amount: Math.round(amount), narration });
+  let vouchers = [];
+  const V = (date, type, dr, cr, amount, narration) => vouchers.push({ id: '', date, type, dr, cr, amount: Math.round(amount), narration });
   const monthlyPayroll = staff.reduce((a, s) => a + s.basic * 1.62, 0);
   FY_MONTHS.forEach((m, i) => {
     const qMonth = [0, 3, 6].includes(i);
@@ -275,20 +274,25 @@
     }
     if (i < 3) V(d(5), 'Receipt', '1002', '4004', [18.5e5, 6.2e5, 2.1e5][i], 'Admission & registration fees');
     V(d(28), 'Payment', '5001', '1002', monthlyPayroll * 0.86, 'Net salaries · ' + m);
+    V(d(28), 'Journal', '5001', '2001', Math.round(monthlyPayroll * 0.16) - Math.round(monthlyPayroll * 0.07), 'Salary deductions payable · ' + m); // with the employer's share, this is what is remitted next month
     V(d(28), 'Journal', '5002', '2001', monthlyPayroll * 0.07, 'Employer PF & ESI contribution · ' + m);
     if (i > 0) V(d(7), 'Payment', '2001', '1002', monthlyPayroll * 0.16, 'Statutory dues remitted (PF, ESI, PT, TDS)');
     V(d(6), 'Payment', '5003', '1002', between(31, 42) * 1e4, 'Diesel and bus servicing');
     V(d(9), 'Payment', '5004', '1002', between(26, 38) * 1e4, 'BESCOM electricity and BWSSB water bills');
     V(d(18), 'Payment', '5007', '1002', between(24, 30) * 1e4, 'Mess provisions · vegetables, grains, dairy');
+    V(d(3), 'Contra', '1001', '1002', 1e5, 'Cash withdrawn for petty expenses');
     V(d(20), 'Payment', '5005', '1001', between(4, 16) * 1e4, 'Repairs · plumbing, electrical, carpentry');
     V(d(21), 'Payment', '5009', '1001', between(3, 7) * 1e4, 'Office expenses, postage, printing');
     if (i % 3 === 1) V(d(22), 'Payment', '5008', '1002', between(12, 45) * 1e4, ['', 'Investiture ceremony', '', '', 'Independence Day & sports meet', '', '', 'Annual day rehearsals', ''][i] || 'School events');
-    if (i % 2 === 0) V(d(25), 'Payment', '5006', '2002', between(8, 22) * 1e4, 'Stationery and lab consumables (vendor bills)');
+    if (i % 2 === 0) V(d(25), 'Journal', '5006', '2002', between(8, 22) * 1e4, 'Stationery and lab consumables (vendor bills)');
     if (i % 3 === 2) V(d(26), 'Payment', '2002', '1002', between(15, 30) * 1e4, 'Vendor payments released');
-    V(d(27), 'Contra', '1002', '1003', qMonth ? 0.61e7 : between(2, 5) * 1e5, 'Gateway settlement to bank');
+    V(d(27), 'Contra', '1002', '1003', qMonth ? 0.54e7 : between(2, 4) * 1e5, 'Gateway settlement to bank');
     if (i === 0 || i === 6) V(d(16), 'Payment', '5010', '1002', 3.4e5, 'Platform subscription · DynPro Campus');
   });
-  const budget = { '5001': 3.9e7, '5002': 0.33e7, '5003': 0.48e7, '5004': 0.42e7, '5005': 0.14e7, '5006': 0.12e7, '5007': 0.34e7, '5008': 0.18e7, '5009': 0.07e7, '5010': 0.08e7,
+  // The books stop at the demo date, and voucher numbers follow the dates
+  vouchers = vouchers.filter(v => v.date <= TODAY).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  vouchers.forEach((v, i) => { v.id = ({ Receipt: 'RV', Payment: 'PV', Journal: 'JV', Contra: 'CV' }[v.type]) + '-' + pad(i + 1, 4); });
+  const budget = { '5001': 4.3e7, '5002': 0.33e7, '5003': 0.48e7, '5004': 0.42e7, '5005': 0.14e7, '5006': 0.12e7, '5007': 0.34e7, '5008': 0.18e7, '5009': 0.07e7, '5010': 0.08e7,
     '4001': 7.6e7, '4002': 1.15e7, '4003': 1.25e7, '4004': 0.3e7, '4005': 0.12e7, '4006': 0.002e7 };
   const feeHeads = [
     { id: 'FH1', name: 'Tuition fee', basis: 'Annual · 4 instalments', bands: { 'Pre-Primary': 52000, Primary: 60000, Middle: 68000, Secondary: 76000, 'Senior Secondary': 84000 }, refundable: false },
